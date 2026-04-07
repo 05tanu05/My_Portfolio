@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanisha Chordia | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Scroll progress bar -->
+  <div id="scrollProgress"></div>
+
+  <!-- ══════════════════════════════
+       FIXED NAVBAR
+  ══════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="logo">My Portfolio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about"         class="nav-link">About</a></li>
+        <li><a href="#projects"      class="nav-link">Projects</a></li>
+        <li><a href="#certificates"  class="nav-link">Certificates</a></li>
+        <li><a href="#experience"    class="nav-link">Experience</a></li>
+        <li><a href="#testimonials"  class="nav-link">Testimonials</a></li>
+        <li><a href="#contact"       class="nav-link">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+      </button>
+      <div class="nav-auth" id="navAuth">
+        <!-- filled by JS: login button OR user chip + logout -->
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════
+       HERO
+  ══════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-bg">
+      <canvas id="shaderCanvas"></canvas>
+    </div>
+    <div class="hero-content">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Tanisha Chordia</h1>
+      <div class="hero-title">
+        <span>I build </span>
+        <span class="typed-text" id="typedText"></span>
+        <span class="cursor">|</span>
+      </div>
+      <p class="hero-desc">
+        A passionate developer crafting clean, scalable, and user-friendly
+        digital experiences. Let's build something amazing together.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact"  class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://github.com/05tanu05" target="_blank" rel="noopener" aria-label="GitHub" class="social-link"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/tanisha-chordia-218697256/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:chordiatanisha2@gmail.com" aria-label="Email" class="social-link"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       ABOUT ME
+  ══════════════════════════════ -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-tag">Who I Am</p>
+        <h2 class="section-title">About <span>Me</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-image reveal">
+          <div class="image-wrapper" id="profileImageWrapper">
+            <div class="image-placeholder" id="profilePlaceholder">
+              <i class="fas fa-user"></i>
+            </div>
+            <img id="profileImg" src="" alt="Tanisha Chordia"
+                 style="display:none; width:100%; height:100%; object-fit:contain; border-radius:var(--radius);" />
+            <div class="image-border"></div>
+            <!-- admin-only upload hint -->
+            <div class="profile-upload-hint hidden" id="profileUploadHint">
+              <i class="fas fa-camera"></i> Change Photo
+            </div>
+            <input type="file" id="profileImageInput" accept="image/*" style="display:none" />
+          </div>
+          <div class="about-stats">
+            <div class="stat"><span class="stat-number" data-target="10">0</span><span>+</span><p>Projects</p></div>
+            <div class="stat"><span class="stat-number" data-target="2">0</span><span>+</span><p>Years Exp.</p></div>
+            <div class="stat"><span class="stat-number" data-target="5">0</span><span>+</span><p>Clients</p></div>
+          </div>
+        </div>
+        <div class="about-content reveal">
+          <h3>A developer who loves turning ideas into reality</h3>
+          <p>
+            Hi! I'm a full-stack developer with a passion for building beautiful
+            and functional web applications. I specialize in creating seamless
+            user experiences backed by robust server-side architectures.
+          </p>
+          <p>
+            When I'm not coding, I enjoy exploring new technologies, contributing
+            to open-source, and sharing knowledge with the developer community.
+          </p>
+          <div class="skills-section">
+            <h4>Tech Stack</h4>
+            <div class="skills-grid">
+              <div class="skill-tag"><i class="fab fa-html5"></i> HTML5</div>
+              <div class="skill-tag"><i class="fab fa-css3-alt"></i> CSS3</div>
+              <div class="skill-tag"><i class="fab fa-js"></i> JavaScript</div>
+              <div class="skill-tag"><i class="fab fa-react"></i> React</div>
+              <div class="skill-tag"><i class="fab fa-node-js"></i> Node.js</div>
+              <div class="skill-tag"><i class="fas fa-database"></i> MongoDB</div>
+              <div class="skill-tag"><i class="fab fa-git-alt"></i> Git</div>
+              <div class="skill-tag"><i class="fab fa-python"></i> Python</div>
+            </div>
+          </div>
+          <div class="cv-actions">
+            <a href="#" class="btn btn-primary" id="downloadCvBtn" download="Tanisha_Chordia_CV.pdf">
+              <i class="fas fa-download"></i> Download CV
+            </a>
+            <button class="btn btn-outline hidden" id="editCvBtn">
+              <i class="fas fa-upload"></i> Update CV
+            </button>
+            <input type="file" id="cvFileInput" accept=".pdf" style="display:none" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       PROJECTS
+  ══════════════════════════════ -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-tag">What I've Built</p>
+        <h2 class="section-title">My <span>Projects</span></h2>
+      </div>
+      <div class="filter-tabs reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+        <button class="filter-btn" data-filter="web">Frontend</button>
+        <button class="filter-btn" data-filter="backend">Backend</button>
+        <button class="filter-btn" data-filter="other">Other</button>
+      </div>
+      <div class="projects-grid" id="projectsGrid">
+        <div class="projects-loading" id="projectsLoading">
+          <div class="spinner"></div>
+          <p>Loading projects…</p>
+        </div>
+        <p class="projects-empty hidden" id="projectsEmpty">
+          <i class="fas fa-folder-open"></i>&nbsp; No projects yet.
+        </p>
+      </div>
+      <!-- Shown only when ?admin=true -->
+      <div class="add-project-wrap hidden" id="addProjectWrap">
+        <button class="btn btn-primary" id="openAddModal">
+          <i class="fas fa-plus"></i> Add Project
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       CERTIFICATES
+  ══════════════════════════════ -->
+  <section id="certificates">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-tag">What I've Earned</p>
+        <h2 class="section-title">My <span>Certificates</span></h2>
+      </div>
+      <div class="cert-grid" id="certGrid">
+        <div class="projects-loading" id="certLoading">
+          <div class="spinner"></div>
+          <p>Loading certificates…</p>
+        </div>
+        <p class="projects-empty hidden" id="certEmpty">
+          <i class="fas fa-certificate"></i>&nbsp; No certificates yet.
+        </p>
+      </div>
+      <div class="add-project-wrap hidden" id="addCertWrap">
+        <button class="btn btn-primary" id="openAddCertModal">
+          <i class="fas fa-plus"></i> Add Certificate
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       WORK EXPERIENCE
+  ══════════════════════════════ -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-tag">My Journey</p>
+        <h2 class="section-title">Work <span>Experience</span></h2>
+      </div>
+      <div class="experience-timeline" id="experienceTimeline">
+        <div class="projects-loading" id="experienceLoading">
+          <div class="spinner"></div>
+          <p>Loading experience…</p>
+        </div>
+        <p class="projects-empty hidden" id="experienceEmpty">
+          <i class="fas fa-briefcase"></i>&nbsp; No experience added yet.
+        </p>
+      </div>
+      <div class="add-project-wrap hidden" id="addExperienceWrap">
+        <button class="btn btn-primary" id="openAddExperienceModal">
+          <i class="fas fa-plus"></i> Add Experience
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-tag">What People Say</p>
+        <h2 class="section-title">Testimonials</h2>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid">
+        <div class="projects-loading" id="testimonialLoading">
+          <div class="spinner"></div>
+          <p>Loading testimonials…</p>
+        </div>
+        <p class="projects-empty hidden" id="testimonialEmpty">
+          <i class="fas fa-quote-left"></i>&nbsp; No testimonials yet.
+        </p>
+      </div>
+      <div class="add-project-wrap hidden" id="addTestimonialWrap">
+        <button class="btn btn-primary" id="openAddTestimonialModal">
+          <i class="fas fa-plus"></i> Add Testimonial
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       CONTACT
+  ══════════════════════════════ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-tag">Get In Touch</p>
+        <h2 class="section-title">Contact <span>Me</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p class="contact-intro">
+            I'm currently open to new opportunities. Whether you have a project
+            in mind, a question, or just want to say hi — my inbox is always open!
+          </p>
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="info-icon"><i class="fas fa-envelope"></i></div>
+              <div><h4>Email</h4><p>chordiatanisha2@gmail.com</p></div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div><h4>Location</h4><p>Jaipur, India</p></div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="fas fa-phone"></i></div>
+              <div><h4>Phone</h4><p>8619480344</p></div>
+            </div>
+          </div>
+          <div class="contact-socials">
+            <a href="https://github.com/05tanu05" target="_blank" rel="noopener" class="social-link"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/tanisha-chordia-218697256/" target="_blank" rel="noopener" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name <span>*</span></label>
+              <input type="text" id="name" name="name" placeholder="John Doe" required />
+              <span class="field-error" id="nameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email <span>*</span></label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required />
+              <span class="field-error" id="emailError"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Project Inquiry" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message <span>*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project…" required></textarea>
+            <span class="field-error" id="messageError"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+            <span>Send Message</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer id="footer">
+    <div class="container footer-inner">
+      <a href="#hero" class="logo">My Portfolio</a>
+      <p>Designed &amp; Built by <span>Tanisha Chordia</span> &copy; <span id="year"></span></p>
+      <div class="footer-socials">
+        <a href="https://github.com/05tanu05" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/tanisha-chordia-218697256/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════
+       CHANGE CV MODAL (admin only)
+  ══════════════════════════════ -->
+
+  <!-- ══════════════════════════════
+       ADD PROJECT MODAL (admin only)
+  ══════════════════════════════ -->
+  <div class="modal-overlay hidden" id="addProjectModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-plus-circle"></i> Add New Project</h3>
+        <button class="modal-close" id="closeModal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="addProjectForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Title <span>*</span></label>
+            <input type="text" id="pTitle" placeholder="Project name" required />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="pCategory">
+              <option value="fullstack">Full Stack</option>
+              <option value="web">Frontend</option>
+              <option value="backend">Backend</option>
+              <option value="mobile">Mobile</option>
+              <option value="other" selected>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description <span>*</span></label>
+          <textarea id="pDesc" rows="3" placeholder="Short description…" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>GitHub URL</label>
+            <input type="url" id="pGithub" placeholder="https://github.com/…" />
+          </div>
+          <div class="form-group">
+            <label>Live Demo URL</label>
+            <input type="url" id="pLive" placeholder="https://…" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tech Tags <small>(comma-separated)</small></label>
+            <input type="text" id="pTags" placeholder="React, Node.js, MongoDB" />
+          </div>
+          <div class="form-group">
+            <label>Image URL <small>(optional)</small></label>
+            <input type="url" id="pImage" placeholder="https://…/preview.png" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <span>Add Project</span> <i class="fas fa-plus"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       EDIT PROJECT MODAL (admin only)
+  ══════════════════════════════ -->
+  <div class="modal-overlay hidden" id="editProjectModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-edit"></i> Edit Project</h3>
+        <button class="modal-close" id="closeEditModal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="editProjectForm" novalidate>
+        <input type="hidden" id="eProjId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Title <span>*</span></label>
+            <input type="text" id="eTitle" placeholder="Project name" required />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="eCategory">
+              <option value="fullstack">Full Stack</option>
+              <option value="web">Frontend</option>
+              <option value="backend">Backend</option>
+              <option value="mobile">Mobile</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description <span>*</span></label>
+          <textarea id="eDesc" rows="3" placeholder="Short description…" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>GitHub URL</label>
+            <input type="url" id="eGithub" placeholder="https://github.com/…" />
+          </div>
+          <div class="form-group">
+            <label>Live Demo URL</label>
+            <input type="url" id="eLive" placeholder="https://…" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tech Tags <small>(comma-separated)</small></label>
+            <input type="text" id="eTags" placeholder="React, Node.js, MongoDB" />
+          </div>
+          <div class="form-group">
+            <label>Image URL <small>(optional)</small></label>
+            <input type="url" id="eImage" placeholder="https://…/preview.png" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelEditModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <span>Save Changes</span> <i class="fas fa-save"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       ADD CERTIFICATE MODAL
+  ══════════════════════════════ -->
+  <div class="modal-overlay hidden" id="addCertModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-certificate"></i> Add Certificate</h3>
+        <button class="modal-close" id="closeAddCertModal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="addCertForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Title <span>*</span></label>
+            <input type="text" id="cTitle" placeholder="e.g. Python for Everybody" required />
+          </div>
+          <div class="form-group">
+            <label>Issuer <span>*</span></label>
+            <input type="text" id="cIssuer" placeholder="e.g. Coursera, Google" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Issue Date</label>
+            <input type="text" id="cDate" placeholder="e.g. Jan 2024" />
+          </div>
+          <div class="form-group">
+            <label>Verify URL</label>
+            <input type="url" id="cVerify" placeholder="https://…" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Certificate Image URL <small>(optional)</small></label>
+          <input type="url" id="cImage" placeholder="https://…/cert.png" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelAddCertModal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><span>Add Certificate</span> <i class="fas fa-plus"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       EDIT CERTIFICATE MODAL
+  ══════════════════════════════ -->
+  <div class="modal-overlay hidden" id="editCertModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-edit"></i> Edit Certificate</h3>
+        <button class="modal-close" id="closeEditCertModal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="editCertForm" novalidate>
+        <input type="hidden" id="eCertId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Title <span>*</span></label>
+            <input type="text" id="eCTitle" placeholder="e.g. Python for Everybody" required />
+          </div>
+          <div class="form-group">
+            <label>Issuer <span>*</span></label>
+            <input type="text" id="eCIssuer" placeholder="e.g. Coursera, Google" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Issue Date</label>
+            <input type="text" id="eCDate" placeholder="e.g. Jan 2024" />
+          </div>
+          <div class="form-group">
+            <label>Verify URL</label>
+            <input type="url" id="eCVerify" placeholder="https://…" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Certificate Image URL <small>(optional)</small></label>
+          <input type="url" id="eCImage" placeholder="https://…/cert.png" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelEditCertModal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><span>Save Changes</span> <i class="fas fa-save"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       ADD TESTIMONIAL MODAL
+  ══════════════════════════════ -->
+  <div class="modal-overlay hidden" id="addTestimonialModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-quote-left"></i> Add Testimonial</h3>
+        <button class="modal-close" id="closeAddTestimonialModal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="addTestimonialForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name <span>*</span></label>
+            <input type="text" id="tName" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label>Role / Company</label>
+            <input type="text" id="tRole" placeholder="CEO at Acme Inc." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message <span>*</span></label>
+          <textarea id="tMessage" rows="4" placeholder="What they said about you…" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Photo URL <small>(optional)</small></label>
+          <input type="url" id="tPhoto" placeholder="https://…/avatar.jpg" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelAddTestimonialModal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><span>Add Testimonial</span> <i class="fas fa-plus"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       EDIT TESTIMONIAL MODAL
+  ══════════════════════════════ -->
+  <div class="modal-overlay hidden" id="editTestimonialModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-edit"></i> Edit Testimonial</h3>
+        <button class="modal-close" id="closeEditTestimonialModal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="editTestimonialForm" novalidate>
+        <input type="hidden" id="eTestimonialId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name <span>*</span></label>
+            <input type="text" id="eTName" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label>Role / Company</label>
+            <input type="text" id="eTRole" placeholder="CEO at Acme Inc." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message <span>*</span></label>
+          <textarea id="eTMessage" rows="4" placeholder="What they said about you…" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Photo URL <small>(optional)</small></label>
+          <input type="url" id="eTPhoto" placeholder="https://…/avatar.jpg" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelEditTestimonialModal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><span>Save Changes</span> <i class="fas fa-save"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       ADD EXPERIENCE MODAL
+  ══════════════════════════════ -->
+  <div class="modal-overlay hidden" id="addExperienceModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-briefcase"></i> Add Work Experience</h3>
+        <button class="modal-close" id="closeAddExperienceModal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="addExperienceForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Role / Position <span>*</span></label>
+            <input type="text" id="exRole" placeholder="e.g. Frontend Developer" required />
+          </div>
+          <div class="form-group">
+            <label>Company / Organisation <span>*</span></label>
+            <input type="text" id="exCompany" placeholder="e.g. Google" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type</label>
+            <select id="exType">
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Internship" selected>Internship</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Contract">Contract</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="exLocation" placeholder="e.g. Jaipur, India / Remote" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="text" id="exStart" placeholder="e.g. Jun 2023" />
+          </div>
+          <div class="form-group">
+            <label>End Date <small>(leave blank = Present)</small></label>
+            <input type="text" id="exEnd" placeholder="e.g. Aug 2023" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="exDesc" rows="3" placeholder="What did you work on? Key responsibilities…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Company Logo URL <small>(optional)</small></label>
+          <input type="url" id="exLogo" placeholder="https://…/logo.png" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelAddExperienceModal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><span>Add Experience</span> <i class="fas fa-plus"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       EDIT EXPERIENCE MODAL
+  ══════════════════════════════ -->
+  <div class="modal-overlay hidden" id="editExperienceModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-edit"></i> Edit Work Experience</h3>
+        <button class="modal-close" id="closeEditExperienceModal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="editExperienceForm" novalidate>
+        <input type="hidden" id="eExpId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Role / Position <span>*</span></label>
+            <input type="text" id="eExRole" placeholder="e.g. Frontend Developer" required />
+          </div>
+          <div class="form-group">
+            <label>Company / Organisation <span>*</span></label>
+            <input type="text" id="eExCompany" placeholder="e.g. Google" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type</label>
+            <select id="eExType">
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Internship">Internship</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Contract">Contract</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="eExLocation" placeholder="e.g. Jaipur, India / Remote" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="text" id="eExStart" placeholder="e.g. Jun 2023" />
+          </div>
+          <div class="form-group">
+            <label>End Date <small>(leave blank = Present)</small></label>
+            <input type="text" id="eExEnd" placeholder="e.g. Aug 2023" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="eExDesc" rows="3" placeholder="What did you work on? Key responsibilities…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Company Logo URL <small>(optional)</small></label>
+          <input type="url" id="eExLogo" placeholder="https://…/logo.png" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelEditExperienceModal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><span>Save Changes</span> <i class="fas fa-save"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       AUTH MODAL
+  ══════════════════════════════ -->
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3><i class="fas fa-lock"></i> Account</h3>
+        <button class="modal-close" id="closeAuthModal"><i class="fas fa-times"></i></button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="userLogin">Login</button>
+        <button class="auth-tab"        data-tab="userRegister">Sign Up</button>
+        <button class="auth-tab"        data-tab="adminLogin">Admin</button>
+      </div>
+
+      <!-- User Login -->
+      <form class="auth-form" id="userLoginForm" novalidate>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="ulEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="ulPassword" placeholder="••••••••" required />
+            <button type="button" class="pw-toggle" data-target="ulPassword"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <span class="auth-error" id="ulError"></span>
+        <button type="submit" class="btn btn-primary btn-full" id="ulBtn">
+          <span>Login</span> <i class="fas fa-sign-in-alt"></i>
+        </button>
+        <p class="forgot-link"><button type="button" class="link-btn" id="userForgotBtn">Forgot Password?</button></p>
+      </form>
+
+      <!-- User Reset Password -->
+      <div class="auth-form hidden" id="userResetForm">
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" id="urEmail2" placeholder="you@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>New Password <small>(min 8 chars)</small></label>
+          <div class="pw-wrap">
+            <input type="password" id="urNewPw" placeholder="••••••••" />
+            <button type="button" class="pw-toggle" data-target="urNewPw"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="urConfirmPw" placeholder="••••••••" />
+            <button type="button" class="pw-toggle" data-target="urConfirmPw"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <span class="auth-error" id="urResetError"></span>
+        <button class="btn btn-primary btn-full" id="urResetBtn">
+          <span>Save New Password</span> <i class="fas fa-save"></i>
+        </button>
+        <p class="forgot-link"><button type="button" class="link-btn" id="userBackBtn">← Back to Login</button></p>
+      </div>
+
+      <!-- User Register -->
+      <form class="auth-form hidden" id="userRegisterForm" novalidate>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="urName" placeholder="Jane Doe" required />
+        </div>
+        <div class="form-group">
+          <label>Email <small>(Gmail only)</small></label>
+          <input type="email" id="urEmail" placeholder="you@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password <small>(min 8 chars)</small></label>
+          <div class="pw-wrap">
+            <input type="password" id="urPassword" placeholder="••••••••" required />
+            <button type="button" class="pw-toggle" data-target="urPassword"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <span class="auth-error" id="urError"></span>
+        <button type="submit" class="btn btn-primary btn-full" id="urBtn">
+          <span>Create Account</span> <i class="fas fa-user-plus"></i>
+        </button>
+      </form>
+
+      <!-- Admin Login -->
+      <form class="auth-form hidden" id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label>Admin Email</label>
+          <input type="email" id="alEmail" placeholder="admin@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="alPassword" placeholder="••••••••" required />
+            <button type="button" class="pw-toggle" data-target="alPassword"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <span class="auth-error" id="alError"></span>
+        <button type="submit" class="btn btn-primary btn-full" id="alBtn">
+          <span>Admin Login</span> <i class="fas fa-shield-alt"></i>
+        </button>
+        <p class="forgot-link"><button type="button" class="link-btn" id="adminForgotBtn">Forgot Password?</button></p>
+      </form>
+
+      <!-- Admin Reset Password -->
+      <div class="auth-form hidden" id="adminResetForm">
+        <!-- Step 1: Email + Send OTP -->
+        <div id="arStep1">
+          <div class="form-group">
+            <label>Admin Email</label>
+            <input type="email" id="arEmail" placeholder="chordiatanisha2@gmail.com" />
+          </div>
+          <span class="auth-error" id="arOtpError"></span>
+          <button class="btn btn-primary btn-full" id="arSendOtpBtn">
+            <span>Send OTP</span> <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+        <!-- Step 2: OTP + New Password (hidden until OTP sent) -->
+        <div id="arStep2" class="hidden">
+          <p class="otp-hint">OTP sent to your email. Valid for 5 minutes.</p>
+          <div class="form-group">
+            <label>Enter OTP</label>
+            <input type="text" id="arOtp" placeholder="6-digit code" maxlength="6" />
+          </div>
+          <div class="form-group">
+            <label>New Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="arNewPw" placeholder="••••••••" />
+              <button type="button" class="pw-toggle" data-target="arNewPw"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="arConfirmPw" placeholder="••••••••" />
+              <button type="button" class="pw-toggle" data-target="arConfirmPw"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <span class="auth-error" id="arResetError"></span>
+          <button class="btn btn-primary btn-full" id="arResetBtn">
+            <span>Save New Password</span> <i class="fas fa-save"></i>
+          </button>
+        </div>
+        <p class="forgot-link"><button type="button" class="link-btn" id="adminBackBtn">← Back to Admin Login</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       TOAST
+  ══════════════════════════════ -->
+  <div class="toast hidden" id="toast">
+    <i class="toast-icon fas"></i>
+    <span class="toast-msg"></span>
+  </div>
+
+  <script src="js/shader.js"></script>
+  <script src="js/main.js?v=4"></script>
+</body>
+</html>
